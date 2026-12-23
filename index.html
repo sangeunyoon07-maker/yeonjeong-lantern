@@ -1,0 +1,143 @@
+<div class="topbar">
+  <div class="nav-group" id="mainNav">
+    <button class="active" data-page="home">홈</button>
+    <button data-page="notices">공지·가정통신문</button>
+    <button data-page="schedule">학사일정</button>
+    <button data-page="mypage">마이페이지</button>
+    <button data-page="archive">아카이브</button>
+  </div>
+  <div class="tool-group">
+    <button id="toggleEditBtn" type="button">위치 조정</button>
+    <button id="copyCoordsBtn" type="button">좌표 복사</button>
+    <button id="resetCoordsBtn" type="button">초기화</button>
+  </div>
+</div>
+
+<section id="page-home" class="page active">
+  <div class="stage-wrap">
+    <div id="stage" class="stage">
+      <div class="slot" data-id="banner" style="left:60px;top:40px;width:674px;height:190px;">
+        <span class="slot-label">banner</span>
+        <div class="overlay"><div class="dday" id="ddayText">개교 2026.09.28</div></div>
+        <div class="resize-handle"></div>
+      </div>
+      <div class="slot" data-id="polaroid" style="left:75px;top:290px;width:185px;height:220px;">
+        <span class="slot-label">polaroid</span>
+        <div class="overlay"><div class="caption-box">폴라로이드 자리</div></div>
+        <div class="resize-handle"></div>
+      </div>
+      <div class="slot" data-id="weather" style="left:330px;top:300px;width:340px;height:110px;">
+        <span class="slot-label">weather</span>
+        <div class="overlay"><div class="weather-txt" id="weatherText">서울 기상청: 대기</div></div>
+        <div class="resize-handle"></div>
+      </div>
+      <div class="slot" data-id="login" style="left:450px;top:430px;width:190px;height:95px;">
+        <span class="slot-label">login</span>
+        <div class="overlay interactive login-box">
+          <input id="loginUser" type="text" placeholder="상은 / 영준" />
+          <button type="button" onclick="doLogin()">로그인</button>
+          <small id="loginStatus">로그아웃 상태</small>
+        </div>
+        <div class="resize-handle"></div>
+      </div>
+      <div class="slot" data-id="folder" style="left:75px;top:545px;width:640px;height:230px;">
+        <span class="slot-label">folder</span>
+        <div class="overlay interactive" style="justify-content:flex-start;padding-top:36px;">
+          <div id="homeNoticeList" class="feed-list"></div>
+        </div>
+        <div class="resize-handle"></div>
+      </div>
+      <div class="slot" data-id="roulette" style="left:85px;top:810px;width:230px;height:240px;">
+        <span class="slot-label">roulette</span>
+        <div class="overlay interactive" style="justify-content:flex-end;">
+          <button type="button" onclick="spinMission()">애정 미션 뽑기</button>
+          <div id="missionResult" class="result-box"></div>
+        </div>
+        <div class="resize-handle"></div>
+      </div>
+      <div class="slot" data-id="shop" style="left:395px;top:815px;width:240px;height:235px;">
+        <span class="slot-label">shop</span>
+        <div class="overlay interactive" style="justify-content:flex-end;">
+          <div class="point-txt">잔여 상점: <span id="pointVal">100</span></div>
+          <div class="shop-btns">
+            <button type="button" onclick="buyItem('아이스티',10)">아이스티(-10)</button>
+            <button type="button" onclick="buyItem('안마권',20)">안마권(-20)</button>
+          </div>
+        </div>
+        <div class="resize-handle"></div>
+      </div>
+      <div class="slot" data-id="coupon" style="left:645px;top:815px;width:110px;height:110px;">
+        <span class="slot-label">coupon</span>
+        <div class="overlay"><div class="caption-box">쿠폰</div></div>
+        <div id="usedStamp" class="stamp" style="display:none;">사용완료</div>
+        <div class="resize-handle"></div>
+      </div>
+    </div>
+  </div>
+  <pre id="coordBox" class="coord-box"></pre>
+</section>
+
+<section id="page-notices" class="page">
+  <div class="card">
+    <h2>공지사항 / 가정통신문</h2>
+    <div class="row">
+      <select id="noticeType">
+        <option value="공지사항">공지사항</option>
+        <option value="가정통신문">가정통신문</option>
+      </select>
+      <input id="nlTitle" type="text" placeholder="제목" />
+      <textarea id="nlBody" rows="3" placeholder="내용"></textarea>
+      <button type="button" onclick="addNotice()">등록</button>
+    </div>
+    <div id="noticeList"></div>
+  </div>
+</section>
+
+<section id="page-schedule" class="page">
+  <div class="subtabs" id="scheduleTabs">
+    <button class="active" data-tab="calendar">일정표</button>
+    <button data-tab="daily">일상</button>
+    <button data-tab="events">행사</button>
+    <button data-tab="suggest">건의함</button>
+  </div>
+  <div id="sched-calendar" class="card sched-panel"><h3>일정표</h3><p>개교기념일 2026.09.28</p></div>
+  <div id="sched-daily" class="card sched-panel" style="display:none;">
+    <h3>일상 업로드</h3>
+    <div class="row">
+      <input type="file" accept="image/*" onchange="uploadDailyFile(this)" />
+      <input id="dailyCaption" type="text" placeholder="메모" />
+    </div>
+    <div id="dailyGrid" class="daily-grid"></div>
+  </div>
+  <div id="sched-events" class="card sched-panel" style="display:none;"><h3>행사</h3><p>The 28th X-mas Miracle</p></div>
+  <div id="sched-suggest" class="card sched-panel" style="display:none;"><h3>건의함</h3><p>설문 연결 자리</p></div>
+</section>
+
+<section id="page-mypage" class="page">
+  <div class="subtabs" id="myTabs">
+    <button class="active" data-tab="profile">프로필</button>
+    <button data-tab="grades">성적표</button>
+    <button data-tab="points">상벌점</button>
+    <button data-tab="coupons">쿠폰함</button>
+  </div>
+  <div id="my-profile" class="card my-panel">
+    <h3>프로필</h3>
+    <div class="row">
+      <input id="myName" type="text" placeholder="이름" />
+      <input id="myMemo" type="text" placeholder="메모" />
+      <button type="button" onclick="saveProfile()">저장</button>
+    </div>
+    <div id="profileView"></div>
+  </div>
+  <div id="my-grades" class="card my-panel" style="display:none;"><h3>성적표</h3><p>연애학개론 · S</p></div>
+  <div id="my-points" class="card my-panel" style="display:none;"><h3>상벌점</h3><p>잔여: <span id="myPointVal">100</span></p><div id="receiptList"></div></div>
+  <div id="my-coupons" class="card my-panel" style="display:none;">
+    <h3>쿠폰함</h3>
+    <label><input id="unusedOnly" type="checkbox" onchange="renderCoupons()" /> 사용 안 한 것만 보기</label>
+    <div id="couponList"></div>
+  </div>
+</section>
+
+<section id="page-archive" class="page">
+  <div class="card"><h2>아카이브</h2><p>윤상은 · 이영준</p></div>
+</section>
