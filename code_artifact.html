@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>연정고등학교 | YeonJeong Highschool</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR, Gowun Batang, Great Vibes, Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Great+Vibes&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slateDark: '#3E4756',
+            slateMid: '#6B7688',
+            slateLight: '#A4B0C0',
+            ivorySoft: '#F8F7F4',
+            stampRed: '#C0392B',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            serif: ['"Gowun Batang"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            display: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 커스텀 스크롤바 및 기본 스타일 */
+    body {
+      background-color: #F8F7F4;
+      color: #3E4756;
+      font-family: 'Noto Sans KR', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 빈티지 화이트 레이스 테두리 패턴 */
+    .lace-border-top {
+      height: 18px;
+      background-image:
+        radial-gradient(circle at 12px 18px, rgba(255,255,255,0.95) 10px, transparent 11px),
+        radial-gradient(circle at 12px 18px, rgba(164,176,192,0.28) 11.5px, transparent 12.5px);
+      background-size: 24px 18px;
+      background-repeat: repeat-x;
+    }
+    .lace-border-bottom {
+      height: 18px;
+      background-image:
+        radial-gradient(circle at 12px 0px, rgba(255,255,255,0.95) 10px, transparent 11px),
+        radial-gradient(circle at 12px 0px, rgba(164,176,192,0.28) 11.5px, transparent 12.5px);
+      background-size: 24px 18px;
+      background-repeat: repeat-x;
+    }
+    .lace-strip {
+      height: 22px;
+      background:
+        radial-gradient(circle at 11px 11px, #ffffff 7px, rgba(164,176,192,0.35) 7.5px, transparent 8.5px),
+        radial-gradient(circle at 11px 22px, rgba(255,255,255,0.92) 9px, transparent 10px);
+      background-size: 22px 22px;
+      background-repeat: repeat-x;
+    }
+
+    /* 폴라로이드 감성 프레임 */
+    .polaroid {
+      background: #FFFFFF;
+      padding: 12px 12px 38px 12px;
+      box-shadow: 0 12px 28px rgba(62, 71, 86, 0.16);
+      border: 1px solid rgba(164, 176, 192, 0.3);
+      transition: transform 0.3s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(-1deg) translateY(-2px);
+    }
+
+    /* 말풍선 꼬리 */
+    .speech-bubble {
+      position: relative;
+      background: #3E4756;
+      color: #FFFFFF;
+      border-radius: 22px;
+    }
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      left: 22px;
+      bottom: -10px;
+      border-width: 12px 10px 0 0;
+      border-style: solid;
+      border-color: #3E4756 transparent transparent transparent;
+    }
+
+    /* 인터랙티브 편지 봉투 애니메이션 */
+    .letter-stack {
+      position: relative;
+      height: 150px;
+      cursor: pointer;
+    }
+    .front-tag-card {
+      position: relative;
+      z-index: 20;
+      width: 68%;
+      background: #FFFFFF;
+      border: 1px solid rgba(164, 176, 192, 0.45);
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(62, 71, 86, 0.12);
+      transform: rotate(-6deg);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .envelope-peek {
+      position: absolute;
+      right: 6%;
+      top: 10px;
+      width: 62%;
+      height: 112px;
+      border-radius: 6px;
+      z-index: 10;
+      box-shadow: 0 8px 20px rgba(62, 71, 86, 0.16);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), z-index 0.1s;
+      overflow: visible;
+    }
+    .letter-stack:hover .envelope-peek {
+      transform: translateX(6px) translateY(-4px) scale(1.03);
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 110px solid transparent;
+      border-right: 110px solid transparent;
+      border-top: 62px solid rgba(255,255,255,0.28);
+      transform-origin: top center;
+      transition: transform 0.4s ease;
+      pointer-events: none;
+    }
+    .envelope-v-line {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+      opacity: 0.92;
+      border-radius: 6px;
+    }
+
+    /* 열린 편지 모달 애니메이션 */
+    .opened-envelope-stage {
+      perspective: 1000px;
+    }
+    .opened-flap {
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .opened-flap.is-open {
+      transform: rotateX(180deg);
+    }
+    .letter-paper {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, opacity 0.4s ease;
+    }
+    .letter-paper.is-risen {
+      transform: translateY(-42px);
+      opacity: 1;
+    }
+
+    /* 빨간 직인 도장 */
+    .official-seal {
+      border: 3px solid #C0392B;
+      color: #C0392B;
+      font-family: 'Gowun Batang', serif;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0.08em;
+      display: inline-grid;
+      grid-template-columns: repeat(2, 1fr);
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 6px;
+      transform: rotate(-4deg);
+      background: rgba(192, 57, 43, 0.05);
+      user-select: none;
+    }
+
+    /* 사용 완료 도장 오버레이 */
+    .used-stamp {
+      border: 4px solid #C0392B;
+      color: #C0392B;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      padding: 6px 14px;
+      border-radius: 8px;
+      transform: rotate(-14deg);
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 10px rgba(192, 57, 43, 0.25);
+    }
+
+    /* A-frame 입간판 스타일 */
+    .aframe-board {
+      position: relative;
+      background: #FFFFFF;
+      border: 8px solid #A4B0C0;
+      border-radius: 14px;
+      box-shadow: 0 12px 24px rgba(62, 71, 86, 0.14);
+    }
+    .aframe-leg-left, .aframe-leg-right {
+      position: absolute;
+      bottom: -24px;
+      width: 10px;
+      height: 28px;
+      background: #A4B0C0;
+      border-radius: 0 0 4px 4px;
+    }
+    .aframe-leg-left { left: 16px; transform: rotate(4deg); }
+    .aframe-leg-right { right: 16px; transform: rotate(-4deg); }
+
+    /* 빈티지 필름 날짜 스탬프 */
+    .film-stamp {
+      font-family: 'Courier New', monospace;
+      color: #FF8C42;
+      text-shadow: 0 0 6px rgba(255, 140, 66, 0.7);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    /* 블러 스포일러 효과 */
+    .spoiler-blur {
+      filter: blur(10px);
+      transition: filter 0.35s ease;
+    }
+    .spoiler-blur:hover, .spoiler-blur.revealed {
+      filter: blur(0px);
+    }
+
+    /* 부드러운 페이드 인 */
+    .fade-in {
+      animation: fadeIn 0.3s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 커스텀 토스트 */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 토스트 알림 컨테이너 -->
+  <div id="toast-container"></div>
+
+  <!-- ================= 상단 네비게이션 ================= -->
+  <header class="sticky top-0 z-50 bg-slateDark text-white shadow-md border-b border-slateMid/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- 로고 (시안 이미지 7 매핑: 1000000423.jpg) -->
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-black border border-slateLight/40 flex items-center justify-center p-0.5 shadow-inner overflow-hidden">
+          <img src="1000000423.jpg" alt="연정고등학교 로고" class="w-full h-full object-contain rounded-lg" onerror="this.src='https://placehold.co/80x80/1b2230/ffffff?text=YJL'" />
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-base sm:text-lg tracking-wider group-hover:text-slateLight transition">연정고등학교</div>
+          <div class="text-[10px] text-slateLight tracking-widest uppercase">YeonJeong Highschool</div>
+        </div>
+      </button>
+
+      <!-- 데스크톱 네비게이션 (5개) -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+        <button data-nav="home" onclick="navigate('home')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition hover:bg-white/10">홈</button>
+        <button data-nav="notices" onclick="navigate('notices')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition hover:bg-white/10">공지사항</button>
+        <button data-nav="newsletters" onclick="navigate('newsletters')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition hover:bg-white/10">가정통신문</button>
+        <button data-nav="schedule" onclick="navigate('schedule')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition hover:bg-white/10">학사일정</button>
+        <button data-nav="mypage" onclick="navigate('mypage')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition hover:bg-white/10">마이페이지</button>
+      </nav>
+
+      <!-- 현재 로그인 상태 뱃지 & 모바일 메뉴 토글 -->
+      <div class="flex items-center gap-2">
+        <div id="header-auth-badge" class="hidden sm:flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-1 text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="header-auth-text">로그인 필요</span>
+        </div>
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-white/10 transition" aria-label="메뉴 열기">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 네비게이션 드로어 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slateDark border-t border-white/10 px-4 py-3 space-y-1">
+      <button onclick="navigate('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-white/10">홈</button>
+      <button onclick="navigate('notices'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-white/10">공지사항</button>
+      <button onclick="navigate('newsletters'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-white/10">가정통신문</button>
+      <button onclick="navigate('schedule'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-white/10">학사일정</button>
+      <button onclick="navigate('mypage'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-white/10">마이페이지</button>
+    </div>
+  </header>
+
+  <!-- ================= 메인 콘텐츠 영역 ================= -->
+  <main id="app-main" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pb-16 pt-4"></main>
+
+  <!-- ================= 하단 푸터 ================= -->
+  <footer class="bg-slateDark text-slateLight border-t border-slateMid/40 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="text-center sm:text-left space-y-1">
+        <div class="text-white font-serif font-bold tracking-wider">연정고등학교 (YeonJeong Highschool)</div>
+        <div>개교기념일: <span class="text-white font-medium">2026.09.28</span> | 커플 전용 아카이브 포털</div>
+      </div>
+      <div class="text-center sm:text-right space-y-1">
+        <div>윤상은 (Sangeun Yoon): <span class="text-white">010-1234-5678</span></div>
+        <div>이영준 (Yeongjoon Lee): <span class="text-white">010-9876-5432</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= 공통 모달 (게시글 열람, 편지, 매점, 일상 상세) ================= -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slateDark/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event)">
+    <div id="modal-content" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slateLight/40 fade-in"></div>
+  </div>
+
+  <!-- ================= 스크립트 ================= -->
+  <script>
+    /* =====================================================================
+       1. 실제 이미지 에셋 (업로드된 파일명 그대로 직접 연결)
+       ===================================================================== */
+    const IMG_BUTTERFLY = (className = "w-14 h-14") => `
+      <img src="1000000609.jpg" alt="나비 장식"
+        class="${className} object-contain pointer-events-none select-none"
+        style="mix-blend-mode: screen;" />`;
+
+    const IMG_LANTERN = (className = "w-11 h-14") => `
+      <img src="1000000610.jpg" alt="등불 장식"
+        class="${className} object-contain pointer-events-none select-none"
+        style="mix-blend-mode: screen;" />`;
+
+    const SVG_RIBBON = (color = "#8A99AD") => `
+      <svg viewBox="0 0 120 46" class="w-16 h-7 mx-auto mb-1">
+        <path d="M60 22 C44 2, 16 6, 26 24 C32 34, 50 28, 60 22 Z" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M60 22 C76 2, 104 6, 94 24 C88 34, 70 28, 60 22 Z" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M58 24 C50 32, 42 38, 36 42" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M62 24 C70 32, 78 38, 84 42" fill="none" stroke="${color}" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="60" cy="22" r="3.5" fill="${color}"/>
+      </svg>`;
+
+    /* =====================================================================
+       2. 초기 데이터 & localStorage 관리
+       ===================================================================== */
+    const STORAGE_KEY = 'yeonjeong_hs_v1';
+
+    const DEFAULT_STATE = {
+      currentUser: null, // 'sangeun' | 'yeongjoon' | null
+      selectedMypageUser: 'sangeun', // 'sangeun' | 'yeongjoon'
+      mypageTab: 'profile', // 'profile' | 'grades' | 'points' | 'coupons'
+      scheduleTab: 'calendar', // 'calendar' | 'daily' | 'events' | 'suggestions'
+      homeBoardTab: 'notices', // 'notices' | 'newsletters'
+      weatherMode: 'cold', // 'clear' | 'cold' | 'rain' | 'snow'
+      statusMessages: {
+        sangeun: '오늘도 영준이랑 행복한 하루 보내기 ✨',
+        yeongjoon: '상은아 오늘 따뜻하게 입고 나와 🤍'
+      },
+      notices: [
+        { id: 4, title: '2026년 100일 기념제 준비 위원회 발족 안내', dept: '학생회', date: '2026.12.22', content: '다가오는 2027년 1월 5일, 우리 연정고등학교 개교 100일을 맞이하여 특별 기념제를 준비합니다. 두 학생 모두 설레는 마음으로 아이디어를 건의함에 접수해 주시기 바랍니다.' },
+        { id: 3, title: '겨울철 영준 학생 방한 외투 우선 지원 지침', dept: '보건복지부', date: '2026.12.18', content: '최근 서울 지역 기온 하강에 따라 기상청 알림 연동 시 영준 학생 방한 외투 우선 지원 경보가 발령됩니다. 외출 전 반드시 목도리와 패딩을 챙겨주세요.' },
+        { id: 2, title: '연정 매점 신상품 입고 및 상점 교환 규정 안내', dept: '매점운영부', date: '2026.12.10', content: '보유한 상점을 사용하여 상대방에게 소소한 행복을 선물할 수 있는 연정 매점이 오픈했습니다. 주문 즉시 영수증이 발급되며 상대방은 성실히 이행해야 합니다.' },
+        { id: 1, title: '연정고등학교(YeonJeong Highschool) 공식 개교 공지', dept: '교무기획부', date: '2026.09.28', content: '2026년 9월 28일, 윤상은·이영준 두 학생만을 위한 연정고등학교가 정식으로 문을 열었습니다. 앞으로의 모든 소중한 순간을 이곳에 기록합니다.' }
+      ],
+      newsletters: [
+        { id: 5, title: '제2026-05호 크리스마스 이브 특별 외박 및 데이트 허가 안내', dept: '교무실', date: '2026.12.24', content: '학부모님(연인 본인)께 안내드립니다.\n\n다가오는 크리스마스 이브 및 성탄절을 맞이하여 두 학생의 정서 함양과 애정 증진을 위한 특별 데이트를 허가합니다.\n\n1. 일시: 2026년 12월 24일 ~ 25일\n2. 복장: 예쁘고 따뜻한 겨울 데이트 룩\n3. 준비물: 서로를 향한 변치 않는 마음과 핫팩' },
+        { id: 4, title: '제2026-04호 100일 기념제(2027.01.05) 일정 사전 안내', dept: '행사기획부', date: '2026.12.15', content: '개교 100일을 맞이하여 기념 사진 촬영 및 소원 편지 교환식을 진행할 예정입니다. 각 학생은 그날 하고 싶은 데이트 코스를 미리 구상해 오시기 바랍니다.' },
+        { id: 3, title: '제2026-03호 동절기 우천 시 우산 챙기기 캠페인', dept: '생활지도부', date: '2026.12.02', content: '비 또는 눈 예보가 있을 경우 서로의 우산을 챙겨주는 다정한 교내 문화를 조성하고자 합니다. 특히 영준 학생이 비를 맞지 않도록 각별히 유의해 주세요.' },
+        { id: 2, title: '제2026-02호 연정 매점 상벌점 제도 운영 안내', dept: '학생생활부', date: '2026.11.05', content: '서로에게 감동을 주거나 약속을 잘 지킨 경우 상점을 부여할 수 있습니다. 모은 상점은 연정 매점에서 원하는 소원권으로 교환 가능합니다.' },
+        { id: 1, title: '제2026-01호 연정고등학교 입학 축하 및 학사 안내', dept: '교장실', date: '2026.09.28', content: '윤상은, 이영준 학생의 연정고등학교 입학을 진심으로 축하합니다. 앞으로 매 계절이 가장 빛나는 추억으로 채워지기를 바랍니다.' }
+      ],
+      dateIdeas: [
+        '성수동 감성 카페 투어 & 딸기 케이크 먹기',
+        '한강 노을 산책 후 따뜻한 어묵탕 데이트',
+        '익선동 한옥 골목 산책 & 흑백 포토부스 찍기',
+        '집에서 담요 덮고 인생 영화 2편 정주행하기',
+        '남산 서울타워 야경 보러 가기',
+        '서로 골라주는 겨울 니트 쇼핑 데이트',
+        'LP바에서 좋아하는 노래 신청하며 이야기 나누기',
+        '크리스마스 트리 명소 앞에서 인생샷 남기기'
+      ],
+      loveMissions: [
+        '오늘 하루 중 가장 예뻤던/멋있었던 순간 1가지 말해주기',
+        '상대방 손 꼭 잡고 10분 동안 따뜻하게 걸어주기',
+        '오늘 찍은 사진 중 가장 마음에 드는 1장 일상 피드에 올리기',
+        '잠들기 전 "오늘도 고마워, 사랑해" 진심 담아 말하기',
+        '상대방이 좋아하는 간식 몰래 챙겨서 건네주기',
+        '100일 날 서로에게 써줄 편지 첫 문장 미리 구상하기',
+        '10초 동안 눈 맞추고 먼저 웃는 사람 진 거 하기'
+      ],
+      storeItems: {
+        sangeun: [
+          { id: 'sg1', name: '영준이 어깨 마사지 15분권', price: 20, icon: '💆‍♀️', desc: '언제든 원하는 타이밍에 정성껏 마사지!' },
+          { id: 'sg2', name: '딸기 케이크 & 커피 조공권', price: 30, icon: '🍰', desc: '상은이가 원하는 카페의 디저트 풀세트' },
+          { id: 'sg3', name: '무조건 상은이 편 들어주기권', price: 40, icon: '👑', desc: '소소한 의견 충돌 시 1회 무조건 승리' },
+          { id: 'sg4', name: '원하는 영화 선택 프리패스', price: 15, icon: '🎬', desc: '주말 데이트 영화 장르 선택권' }
+        ],
+        yeongjoon: [
+          { id: 'yj1', name: '상은이 1분 꽉 안아주기권', price: 15, icon: '🤗', desc: '지친 하루를 녹여주는 특급 포옹' },
+          { id: 'yj2', name: '상은이표 손편지 요청권', price: 35, icon: '💌', desc: '진심을 꾹꾹 눌러 담은 정성 편지' },
+          { id: 'yj3', name: '야식 메뉴 단독 결정권', price: 25, icon: '🍜', desc: '오늘 밤 야식은 영준이가 고른다!' },
+          { id: 'yj4', name: '칭찬 10연타 콤보권', price: 20, icon: '✨', desc: '자존감 수직 상승 무한 칭찬 폭격' }
+        ]
+      },
+      orders: [
+        { id: 1, buyer: 'sangeun', itemName: '딸기 케이크 & 커피 조공권', price: 30, date: '2026.12.20 15:40' },
+        { id: 2, buyer: 'yeongjoon', itemName: '상은이 1분 꽉 안아주기권', price: 15, date: '2026.12.21 21:10' }
+      ],
+      dailyPosts: [
+        {
+          id: 1, date: '26 12 24', month: '2026-12', author: '윤상은', location: '성수동 카페',
+          caption: '트리 앞 딸기 케이크가 너무 예뻤던 밤. 영준이랑 첫 크리스마스 이브!',
+          tags: ['#크리스마스', '#딸기케이크', '#성수동'],
+          likes: 12, likedByMe: false, bestCut: true, spoiler: false,
+          imageType: 'cake',
+          comments: [{ author: '이영준', text: '케이크보다 네가 더 예뻤어 💕' }]
+        },
+        {
+          id: 2, date: '26 12 18', month: '2026-12', author: '이영준', location: '북악스카이웨이',
+          caption: '별이 유난히 많이 보이던 밤하늘. 춥지만 같이 있어서 따뜻했다.',
+          tags: ['#밤하늘', '#별빛', '#드라이브'],
+          likes: 9, likedByMe: true, bestCut: false, spoiler: false,
+          imageType: 'stars',
+          comments: [{ author: '윤상은', text: '다음엔 핫팩 두 개씩 챙기자!' }]
+        },
+        {
+          id: 3, date: '26 11 28', month: '2026-11', author: '윤상은', location: '연정고등학교 정문',
+          caption: '비밀로 간직하고 싶은 100일 준비 스포일러 컷! (터치해서 확인)',
+          tags: ['#100일준비', '#스포일러', '#기념일'],
+          likes: 7, likedByMe: false, bestCut: false, spoiler: true,
+          imageType: 'butterfly',
+          comments: []
+        }
+      ],
+      users: {
+        sangeun: {
+          nameKo: '윤상은', nameEn: 'Sangeun Yoon', pw: '0928', birth: '2001.05.01', studentId: '20260501',
+          hashtags: ['#감성충만', '#딸기케이크러버', '#나비와등불'],
+          sizes: { height: '158cm', top: 'S (85-90)', bottom: 'S (25-26)', shoes: '230mm' },
+          movies: ['이터널 선샤인', '어바웃 타임', '라라랜드'],
+          songs: ['백예린 - Square', '잔나비 - 주저하는 연인들을 위해', '태연 - 사계'],
+          qna: [
+            { q: '영준이의 가장 좋아하는 점은?', a: '언제나 내 편이 되어주고 따뜻하게 안아주는 다정함!' },
+            { q: '100일에 가장 하고 싶은 것은?', a: '예쁜 옷 입고 겨울 바다나 호캉스 가서 편지 교환하기' },
+            { q: '나에게 연정고등학교란?', a: '우리 둘만의 추억이 차곡차곡 쌓이는 가장 포근한 비밀 기지' }
+          ],
+          grades: [
+            { subject: '다정함 및 배려심', grade: 'S', note: '상대방의 작은 컨디션 변화도 세심하게 챙기며 따뜻한 말투를 유지함.' },
+            { subject: '감성 사진 기록학', grade: 'S', note: '폴라로이드 및 빈티지 필름 감성으로 추억을 아름답게 아카이빙함.' },
+            { subject: '데이트 기획력', grade: 'A+', note: '계절에 맞는 카페와 디저트 맛집을 탁월하게 선정하는 능력이 뛰어남.' }
+          ],
+          teacherComment: '항상 밝고 사랑스러운 에너지로 교내(우리 사이) 분위기를 화사하게 만들어 주는 모범 학생입니다. 앞으로도 건강하고 행복하게 함께 걸어가길 바랍니다.',
+          pointHistory: [
+            { id: 1, date: '2026.12.22', type: '상점', reason: '영준이 컨디션 걱정하며 따뜻한 차 챙겨줌', delta: 20 },
+            { id: 2, date: '2026.12.20', type: '매점사용', reason: '딸기 케이크 & 커피 조공권 구매', delta: -30 },
+            { id: 3, date: '2026.12.15', type: '상점', reason: '크리스마스 데이트 코스 완벽 예약', delta: 35 },
+            { id: 4, date: '2026.12.01', type: '상점', reason: '먼저 손 잡아주고 사랑해 말해줌', delta: 25 },
+            { id: 5, date: '2026.11.20', type: '벌점', reason: '추운데 얇게 입고 외출해서 걱정시킴', delta: -5 }
+          ],
+          coupons: [
+            { id: 1, title: '어디든 데려다주는 기사님권', desc: '영준이가 원하는 곳까지 안전하게 픽업 & 드롭', exp: '2027.03.31', used: false },
+            { id: 2, title: '소원 1가지 무조건 들어주기권', desc: '작은 소원부터 큰 소원까지 1회 프리패스', exp: '2027.01.31', used: true }
+          ]
+        },
+        yeongjoon: {
+          nameKo: '이영준', nameEn: 'Yeongjoon Lee', pw: '1225', birth: '2000.12.25', studentId: '20260501',
+          hashtags: ['#듬직한든든이', '#190cm거인', '#상은바라기'],
+          sizes: { height: '190cm', top: 'XXL (115)', bottom: '36인치 / XXL', shoes: '285mm' },
+          movies: ['인터스텔라', '인셉션', '비긴 어게인'],
+          songs: ['성시경 - 너의 모든 순간', '박효신 - 야생화', 'Coldplay - Fix You'],
+          qna: [
+            { q: '상은이의 가장 좋아하는 점은?', a: '웃을 때 빛나는 눈이랑 사소한 것에도 크게 기뻐하는 예쁜 마음!' },
+            { q: '추운 겨울 상은이에게 해주고 싶은 것?', a: '내 115 사이즈 패딩으로 꼭 감싸주고 따뜻한 핫팩 쥐여주기' },
+            { q: '우리의 2027년 목표는?', a: '싸우지 않고 지금처럼 서로 아끼며 사계절 전부 사진으로 남기기' }
+          ],
+          grades: [
+            { subject: '든든함 및 보호능력', grade: 'S', note: '190cm의 듬직한 피지컬과 따뜻한 성품으로 상은 학생을 완벽하게 지켜줌.' },
+            { subject: '우산 및 방한 지원', grade: 'A+', note: '기상 악화 시 우선 지원 대상자로 지정되었으나 본인이 먼저 챙겨주는 기특함을 보임.' },
+            { subject: '리액션 및 경청', grade: 'S', note: '상은 학생의 이야기에 항상 진지하게 귀 기울이고 폭풍 공감해 줌.' }
+          ],
+          teacherComment: '매사 진중하고 다정한 태도로 상대방에게 큰 안정감을 주는 훌륭한 학생입니다. 감기 조심하고 앞으로도 예쁜 사랑 이어가길 응원합니다.',
+          pointHistory: [
+            { id: 1, date: '2026.12.21', type: '매점사용', reason: '상은이 1분 꽉 안아주기권 구매', delta: -15 },
+            { id: 2, date: '2026.12.19', type: '상점', reason: '상은이 가방 들어주고 집 앞까지 바래다줌', delta: 30 },
+            { id: 3, date: '2026.12.12', type: '상점', reason: '추울 때 본인 외투 벗어서 덮어줌', delta: 40 },
+            { id: 4, date: '2026.11.25', type: '상점', reason: '힘든 날 전화로 1시간 동안 위로해 줌', delta: 20 }
+          ],
+          coupons: [
+            { id: 1, title: '무한 쓰담쓰담 & 칭찬권', desc: '피곤할 때 언제든 충전할 수 있는 힐링 쿠폰', exp: '2027.06.30', used: false },
+            { id: 2, title: '원하는 저녁 메뉴 선정권', desc: '오늘 저녁 메뉴 결정권 영준이에게 단독 부여', exp: '2027.02.28', used: false }
+          ]
+        }
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+    let state = loadState();
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    /* =====================================================================
+       3. 유틸리티 (D-Day, 점수 계산, 토스트, 권한 체크)
+       ===================================================================== */
+    function getDDayStats() {
+      const start = new Date('2026-09-28T00:00:00+09:00');
+      const hundred = new Date('2027-01-05T00:00:00+09:00');
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      const hundredDay = new Date(hundred.getFullYear(), hundred.getMonth(), hundred.getDate());
+
+      const togetherDays = Math.floor((today - startDay) / 86400000) + 1;
+      const diff100 = Math.ceil((hundredDay - today) / 86400000);
+      const d100Label = diff100 > 0 ? `D-${diff100}` : (diff100 === 0 ? 'D-Day!' : `D+${Math.abs(diff100)}`);
+      return { togetherDays, d100Label };
+    }
+
+    function getUserPoints(userKey) {
+      return state.users[userKey].pointHistory.reduce((acc, row) => acc + row.delta, 0);
+    }
+
+    function canEditTarget(targetKey) {
+      return state.currentUser !== null && state.currentUser !== targetKey;
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-stampRed text-white' : (type === 'success' ? 'bg-slateDark text-white' : 'bg-slateMid text-white');
+      el.className = `${bg} px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-xl fade-in`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2500);
+    }
+
+    function updateHeader() {
+      const badge = document.getElementById('header-auth-badge');
+      const txt = document.getElementById('header-auth-text');
+      if (state.currentUser) {
+        const u = state.users[state.currentUser];
+        badge.classList.remove('hidden');
+        txt.textContent = `${u.nameKo} (${u.nameEn.split(' ')[0]}) 로그인 중`;
+      } else {
+        badge.classList.remove('hidden');
+        txt.textContent = '게스트 (로그인 필요)';
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === currentPage) {
+          btn.classList.add('bg-white/20', 'text-white', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-white/20', 'text-white', 'font-semibold');
+        }
+      });
+    }
+
+    /* =====================================================================
+       4. 라우터 & 페이지 렌더러
+       ===================================================================== */
+    let currentPage = 'home';
+
+    function navigate(page) {
+      currentPage = page;
+      updateHeader();
+      const main = document.getElementById('app-main');
+      main.innerHTML = '';
+      if (page === 'home') main.innerHTML = renderHome();
+      else if (page === 'notices') main.innerHTML = renderBoard('notices');
+      else if (page === 'newsletters') main.innerHTML = renderBoard('newsletters');
+      else if (page === 'schedule') main.innerHTML = renderSchedule();
+      else if (page === 'mypage') main.innerHTML = renderMypage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ---------- 1) 홈 (시안 1, 2, 3번 정밀 반영) ---------- */
+    function renderHome() {
+      const { togetherDays, d100Label } = getDDayStats();
+      const weatherMap = {
+        clear: { temp: '4°C', desc: '맑음 (서울 성북구)', alert: '' },
+        cold: { temp: '-3°C', desc: '구름 조금 · 한파 주의', alert: '❄️ 영준 학생 방한 외투 우선 지원 경보' },
+        rain: { temp: '2°C', desc: '비 내림 (강수확률 80%)', alert: '☔ 영준 학생 우산 챙겨주기 경보' },
+        snow: { temp: '-1°C', desc: '눈 예보 (적설 2cm)', alert: '☃️ 영준 학생 우산 챙겨주기 경보' }
+      };
+      const w = weatherMap[state.weatherMode] || weatherMap.cold;
+
+      const boardList = state.homeBoardTab === 'notices' ? state.notices.slice(0, 3) : state.newsletters.slice(0, 3);
+      const isLoggedIn = Boolean(state.currentUser);
+      const me = isLoggedIn ? state.users[state.currentUser] : null;
+
+      return `
+        <div class="bg-white rounded-2xl shadow-lg border border-slateLight/30 overflow-hidden fade-in">
+          <!-- [시안 이미지 1] 히어로 배너 (1000000425.jpg 직접 연결 + 필기체 LOVE YOU + 좌측 하단 D-Day) -->
+          <section class="relative h-64 sm:h-80 w-full flex flex-col justify-between p-6 sm:p-8 text-white overflow-hidden">
+            <img src="1000000425.jpg" alt="연정고등학교 메인 배너" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-slateDark/35"></div>
+
+            <!-- 상단 여백 -->
+            <div class="relative z-10 flex justify-between items-center text-xs text-white/85 tracking-widest uppercase">
+              <span>YeonJeong Highschool Archive</span>
+              <span>Only for you</span>
+            </div>
+
+            <!-- 중앙 필기체 LOVE YOU -->
+            <div class="relative z-10 text-center my-auto">
+              <h1 class="font-script text-6xl sm:text-7xl md:text-8xl tracking-wide drop-shadow-lg text-white/95">LOVE YOU</h1>
+              <p class="font-serif text-xs sm:text-sm tracking-[0.35em] text-slateLight mt-1">SANGEUN &amp; YEONGJOON</p>
+            </div>
+
+            <!-- 좌측 하단 기념일 카운터 D-Day (1), (2) -->
+            <div class="relative z-10 flex flex-wrap items-end justify-between gap-4">
+              <div class="bg-black/30 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-2.5 space-y-1 text-xs sm:text-sm">
+                <div class="flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 bg-white/20 rounded text-[10px] font-bold">D-Day (1)</span>
+                  <span class="font-serif">함께한 날 <strong class="text-white text-base">D+${togetherDays}</strong></span>
+                  <span class="text-white/60 text-[11px]">(2026.09.28~)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 bg-white/20 rounded text-[10px] font-bold">D-Day (2)</span>
+                  <span class="font-serif">100일 <strong class="text-amber-200 text-base">${d100Label}</strong></span>
+                  <span class="text-white/60 text-[11px]">(2027.01.05)</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 레이스 테두리 패턴 -->
+          <div class="lace-strip -mt-2 relative z-20"></div>
+
+          <!-- [시안 중단] 폴라로이드(이미지 2) + 우측 말풍선(기상청) & 어두운 밤하늘 배경(이미지 3) 위 로그인 카드 -->
+          <section class="relative px-5 sm:px-10 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative">
+              <!-- 좌측: 폴라로이드 액자 (이미지 2: 1000000617.jpg) + 좌상단 나비 장식 (이미지 8: 1000000609.jpg) -->
+              <div class="md:col-span-5 flex justify-center relative">
+                <div class="polaroid w-64 sm:w-72 relative -rotate-2">
+                  <!-- 나비 장식 오버레이 -->
+                  <div class="absolute -top-7 -left-6 z-20 rotate-[-12deg]">${IMG_BUTTERFLY('w-16 h-16')}</div>
+                  <!-- 테이프 느낌 -->
+                  <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-5 bg-slateLight/40 backdrop-blur-sm rotate-1"></div>
+                  <!-- 이미지 2: 실제 사진 파일 -->
+                  <div class="aspect-square w-full rounded-sm overflow-hidden relative bg-slateDark">
+                    <img src="1000000617.jpg" alt="크리스마스 트리와 딸기 케이크" class="w-full h-full object-cover"
+                      onerror="this.src='https://placehold.co/400x400/2c3545/ffffff?text=1000000617.jpg'" />
+                  </div>
+                  <div class="mt-3 flex justify-between items-center text-[11px] font-serif text-slateMid px-1">
+                    <span>2026.12.24 X-mas Eve</span>
+                    <span class="film-stamp">26 12 24</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 우측: 말풍선 기상청 알림창 + 이미지 3 어두운 배경 박스 위 로그인/상태 카드 -->
+              <div class="md:col-span-7 space-y-4">
+                <!-- 실시간 서울 기상청 알림 말풍선 -->
+                <div class="speech-bubble px-5 py-4 shadow-lg">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-bold tracking-wider text-slateLight">기상청 LIVE</span>
+                      <span class="text-base sm:text-lg font-bold">${w.temp}</span>
+                      <span class="text-xs text-white/80">${w.desc}</span>
+                    </div>
+                    <!-- 데모용 날씨 전환 버튼 -->
+                    <div class="flex items-center gap-1 text-[10px]">
+                      <button onclick="setWeather('clear')" class="px-2 py-0.5 rounded-full ${state.weatherMode==='clear'?'bg-white text-slateDark font-bold':'bg-white/15 hover:bg-white/25'}">맑음</button>
+                      <button onclick="setWeather('cold')" class="px-2 py-0.5 rounded-full ${state.weatherMode==='cold'?'bg-white text-slateDark font-bold':'bg-white/15 hover:bg-white/25'}">한파</button>
+                      <button onclick="setWeather('rain')" class="px-2 py-0.5 rounded-full ${state.weatherMode==='rain'?'bg-white text-slateDark font-bold':'bg-white/15 hover:bg-white/25'}">비</button>
+                      <button onclick="setWeather('snow')" class="px-2 py-0.5 rounded-full ${state.weatherMode==='snow'?'bg-white text-slateDark font-bold':'bg-white/15 hover:bg-white/25'}">눈</button>
+                    </div>
+                  </div>
+                  ${w.alert ? `
+                    <div class="mt-2 inline-flex items-center gap-1.5 bg-stampRed/90 text-white text-xs font-semibold px-3 py-1 rounded-full animate-pulse">
+                      ${w.alert}
+                    </div>
+                  ` : `<div class="mt-1.5 text-xs text-white/75">오늘 서울은 데이트하기 좋은 쾌청한 날씨입니다.</div>`}
+                </div>
+
+                <!-- 이미지 3: 1000000618.jpg 어두운 밤하늘 배경 박스 + 로그인 카드 -->
+                <div class="relative rounded-2xl overflow-hidden p-6 sm:p-8 shadow-xl border border-slateMid/30 flex flex-col sm:flex-row items-center justify-between gap-6 bg-cover bg-center"
+                  style="background-image: linear-gradient(rgba(30,38,50,0.55), rgba(30,38,50,0.7)), url('1000000618.jpg');">
+                  <div class="text-white space-y-1.5 text-center sm:text-left">
+                    <div class="text-[11px] uppercase tracking-[0.25em] text-slateLight">Student Portal</div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold">
+                      ${isLoggedIn ? `${me.nameKo} 학생, 환영합니다!` : '연정고 학생 로그인'}
+                    </h2>
+                    <p class="text-xs text-white/75 max-w-xs leading-relaxed">
+                      ${isLoggedIn
+                        ? '본인 기록은 수정할 수 없으며, 상대방의 성적표·상벌점·쿠폰만 수정 및 발급 가능합니다.'
+                        : '상은(0928) 또는 영준(1225)을 선택해 로그인하면 매점과 마이페이지 권한이 활성화됩니다.'}
+                    </p>
+                  </div>
+
+                  <!-- 로그인 / 상태창 카드 (시안 2번 ID/PW/Log-in 배치) -->
+                  ${!isLoggedIn ? `
+                    <form onsubmit="handleLogin(event)" class="w-full sm:w-64 bg-white rounded-xl p-4 shadow-lg border border-slateLight/40 space-y-2.5 text-slateDark shrink-0">
+                      <div>
+                        <label class="block text-[11px] font-bold text-slateMid mb-1">ID 선택</label>
+                        <select id="login-id" class="w-full text-xs border border-slateLight/60 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-slateMid">
+                          <option value="sangeun">윤상은 (Sangeun Yoon)</option>
+                          <option value="yeongjoon">이영준 (Yeongjoon Lee)</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label class="block text-[11px] font-bold text-slateMid mb-1">PW 입력</label>
+                        <input id="login-pw" type="password" placeholder="0928 / 1225" required
+                          class="w-full text-xs border border-slateLight/60 rounded-lg px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-slateMid" />
+                      </div>
+                      <button type="submit" class="w-full bg-slateDark hover:bg-slateMid text-white text-xs font-bold py-2 rounded-full transition shadow">
+                        Log-in
+                      </button>
+                    </form>
+                  ` : `
+                    <div class="w-full sm:w-72 bg-white rounded-xl p-4 shadow-lg border border-slateLight/40 space-y-3 text-slateDark shrink-0">
+                      <div class="flex items-center justify-between">
+                        <div>
+                          <div class="text-xs font-bold text-slateDark">${me.nameKo} (${me.nameEn})</div>
+                          <div class="text-[11px] text-slateMid">보유 상점: <strong class="text-slateDark">${getUserPoints(state.currentUser)}점</strong></div>
+                        </div>
+                        <button onclick="handleLogout()" class="text-[11px] px-2.5 py-1 rounded-full bg-ivorySoft hover:bg-slateLight/30 text-slateDark border border-slateLight/50 transition">로그아웃</button>
+                      </div>
+                      <div class="space-y-1">
+                        <label class="block text-[10px] font-bold text-slateMid">오늘의 한 줄 상태 메시지</label>
+                        <div class="flex gap-1.5">
+                          <input id="status-msg-input" type="text" value="${state.statusMessages[state.currentUser] || ''}"
+                            class="flex-1 text-xs border border-slateLight/60 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-slateMid" />
+                          <button onclick="saveStatusMessage()" class="px-3 py-1.5 bg-slateDark text-white text-xs rounded-lg hover:bg-slateMid transition shrink-0">저장</button>
+                        </div>
+                      </div>
+                    </div>
+                  `}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- [시안] 공지사항 / 가정통신문 폴더 탭형 박스 -->
+          <section class="px-5 sm:px-10 pt-2 pb-10 relative">
+            <!-- 폴더 탭 2개 -->
+            <div class="flex items-end gap-1.5 ml-4 -mb-[1px] relative z-10">
+              <button onclick="switchHomeBoard('notices')"
+                class="px-5 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border border-b-0 transition ${state.homeBoardTab==='notices' ? 'bg-white text-slateDark border-slateLight/70 shadow-sm' : 'bg-ivorySoft text-slateMid border-slateLight/40 hover:bg-white/70'}">
+                공지사항
+              </button>
+              <button onclick="switchHomeBoard('newsletters')"
+                class="px-5 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border border-b-0 transition ${state.homeBoardTab==='newsletters' ? 'bg-white text-slateDark border-slateLight/70 shadow-sm' : 'bg-ivorySoft text-slateMid border-slateLight/40 hover:bg-white/70'}">
+                가정통신문
+              </button>
+            </div>
+
+            <!-- 폴더 본문 박스 -->
+            <div class="relative bg-white border border-slateLight/70 rounded-2xl p-5 sm:p-6 shadow-sm">
+              <div class="divide-y divide-slateLight/30">
+                ${boardList.map(item => `
+                  <button onclick="openBoardModal('${state.homeBoardTab}', ${item.id})"
+                    class="w-full py-3.5 flex items-center justify-between gap-4 text-left hover:bg-ivorySoft/80 px-2 rounded-lg transition group">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-ivorySoft text-slateMid shrink-0">No.${item.id}</span>
+                      <span class="text-sm font-medium text-slateDark truncate group-hover:text-slateMid transition">${item.title}</span>
+                    </div>
+                    <div class="hidden sm:flex items-center gap-4 text-xs text-slateMid shrink-0">
+                      <span>${item.dept}</span>
+                      <span>${item.date}</span>
+                    </div>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="mt-4 flex justify-end">
+                <button onclick="navigate('${state.homeBoardTab}')" class="text-xs font-semibold text-slateMid hover:text-slateDark underline underline-offset-4">
+                  전체 ${state.homeBoardTab==='notices' ? '공지사항' : '가정통신문'} 보기 →
+                </button>
+              </div>
+
+              <!-- 우측 하단 나비(이미지 8: 1000000609.jpg) + 등불(이미지 9: 1000000610.jpg) 장식 -->
+              <div class="absolute -bottom-7 right-4 sm:right-8 flex items-end gap-0 pointer-events-none">
+                ${IMG_BUTTERFLY('w-14 h-14 -mr-3 mb-2')}
+                ${IMG_LANTERN('w-11 h-14')}
+              </div>
+            </div>
+          </section>
+
+          <!-- 레이스 테두리 패턴 -->
+          <div class="lace-strip opacity-90"></div>
+
+          <!-- [시안 하단] 좌측: 편지 카드 2종 (데이트플랜 / 애정미션) | 우측: A-frame 입간판 연정 매점 -->
+          <section class="px-5 sm:px-10 py-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+            <!-- 좌측: 인터랙티브 편지 카드 2종 -->
+            <div class="md:col-span-6 space-y-6 relative">
+              <!-- 첫 번째: 데이트플랜 + 슬레이트 블루 봉투 -->
+              <div class="letter-stack flex items-center" onclick="openLetterModal('date')">
+                <div class="front-tag-card px-4 py-4 text-center">
+                  ${SVG_RIBBON('#6B7688')}
+                  <div class="font-serif font-bold text-base text-slateDark tracking-wider">데이트플랜</div>
+                  <div class="text-[10px] text-slateMid mt-0.5">뒤의 봉투를 눌러보세요</div>
+                </div>
+                <div class="envelope-peek bg-slateMid border border-slateDark/20">
+                  <div class="envelope-v-line bg-[#7C889C]"></div>
+                  <div class="envelope-flap"></div>
+                  <div class="absolute bottom-2 right-3 text-[10px] text-white/80 font-serif tracking-widest">OPEN</div>
+                </div>
+              </div>
+
+              <!-- 두 번째: 애정미션 + 소프트 크림 봉투 -->
+              <div class="letter-stack flex items-center" onclick="openLetterModal('mission')">
+                <div class="front-tag-card px-4 py-4 text-center">
+                  ${SVG_RIBBON('#A4B0C0')}
+                  <div class="font-serif font-bold text-base text-slateDark tracking-wider">애정미션</div>
+                  <div class="text-[10px] text-slateMid mt-0.5">뒤의 봉투를 눌러보세요</div>
+                </div>
+                <div class="envelope-peek bg-[#F3E9DC] border border-[#E0D2C0]">
+                  <div class="envelope-v-line bg-[#FAF3E8]"></div>
+                  <div class="envelope-flap"></div>
+                  <div class="absolute bottom-2 right-3 text-[10px] text-slateMid font-serif tracking-widest">OPEN</div>
+                </div>
+                <!-- 좌하단 작은 나비 장식 (1000000609.jpg) -->
+                <div class="absolute -bottom-3 -left-4 z-30 pointer-events-none">${IMG_BUTTERFLY('w-10 h-10')}</div>
+              </div>
+            </div>
+
+            <!-- 우측: 입간판(A-frame) 스타일의 연정 매점 -->
+            <div class="md:col-span-6 flex justify-center">
+              <div class="aframe-board w-64 sm:w-72 p-8 text-center">
+                <div class="text-[11px] uppercase tracking-[0.25em] text-slateLight font-semibold mb-1">YeonJeong Store</div>
+                <h3 class="font-serif text-3xl font-bold text-slateDark mb-6">매점</h3>
+                <button onclick="openStoreModal()"
+                  class="px-8 py-2.5 border-2 border-slateDark text-slateDark hover:bg-slateDark hover:text-white font-serif font-bold tracking-widest rounded-lg transition shadow-sm">
+                  Menu
+                </button>
+                <p class="text-[11px] text-slateMid mt-5">
+                  ${isLoggedIn ? `내 보유 상점: <strong>${getUserPoints(state.currentUser)}점</strong>` : '로그인 후 이용 가능'}
+                </p>
+                <div class="aframe-leg-left"></div>
+                <div class="aframe-leg-right"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function setWeather(mode) {
+      state.weatherMode = mode;
+      saveState();
+      navigate('home');
+    }
+
+    function switchHomeBoard(tab) {
+      state.homeBoardTab = tab;
+      navigate('home');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('login-id').value;
+      const pw = document.getElementById('login-pw').value.trim();
+      if (state.users[id].pw !== pw) {
+        showToast('비밀번호가 일치하지 않습니다. (상은: 0928 / 영준: 1225)', 'error');
+        return;
+      }
+      state.currentUser = id;
+      saveState();
+      showToast(`${state.users[id].nameKo} 학생으로 로그인되었습니다.`, 'success');
+      navigate(currentPage);
+    }
+
+    function handleLogout() {
+      state.currentUser = null;
+      saveState();
+      showToast('로그아웃되었습니다.', 'info');
+      navigate(currentPage);
+    }
+
+    function saveStatusMessage() {
+      if (!state.currentUser) return;
+      const val = document.getElementById('status-msg-input').value.trim();
+      state.statusMessages[state.currentUser] = val;
+      saveState();
+      showToast('한 줄 상태 메시지가 저장되었습니다.', 'success');
+    }
+
+    /* ---------- 인터랙티브 편지 봉투 모달 ---------- */
+    let currentLetterText = '';
+    function openLetterModal(type) {
+      const isDate = type === 'date';
+      const list = isDate ? state.dateIdeas : state.loveMissions;
+      currentLetterText = list[Math.floor(Math.random() * list.length)];
+
+      const title = isDate ? '오늘의 데이트플랜' : '오늘의 애정미션';
+      const btnText = isDate ? '🎲 다른 데이트 룰렛 돌리기' : '🔄 새로운 미션 뽑기';
+      const envBg = isDate ? '#6B7688' : '#E8D9C5';
+
+      showModal(`
+        <div class="p-6 sm:p-8 bg-ivorySoft opened-envelope-stage relative">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="font-serif text-xl font-bold text-slateDark">${title}</h3>
+            <button onclick="closeModal()" class="text-slateMid hover:text-slateDark text-xl leading-none">&times;</button>
+          </div>
+
+          <div class="pt-14 pb-6 flex justify-center">
+            <div class="relative w-full max-w-sm rounded-xl shadow-xl p-1" style="background:${envBg};">
+              <!-- 올라오는 편지지 -->
+              <div id="rising-letter" class="letter-paper opacity-0 bg-white rounded-lg p-6 shadow-md border border-slateLight/40 text-center space-y-4">
+                <div class="text-[11px] tracking-[0.25em] text-slateLight uppercase">To. My Love</div>
+                <p id="letter-body-text" class="font-serif text-lg font-bold text-slateDark leading-relaxed min-h-[3.5rem] flex items-center justify-center">
+                  ${currentLetterText}
+                </p>
+                <div class="text-[11px] text-slateMid font-serif">연정고등학교 비밀 우체통 💌</div>
+              </div>
+              <!-- 뚜껑 -->
+              <div id="opened-flap" class="opened-flap absolute top-0 left-0 right-0 h-16 rounded-t-xl pointer-events-none"
+                style="background: linear-gradient(180deg, rgba(255,255,255,0.28), transparent); clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+            </div>
+          </div>
+
+          <div class="flex justify-center gap-3 mt-2">
+            <button onclick="refreshLetter('${type}')" class="px-5 py-2.5 bg-slateDark hover:bg-slateMid text-white text-sm font-semibold rounded-full shadow transition">
+              ${btnText}
+            </button>
+          </div>
+        </div>
+      `);
+
+      setTimeout(() => {
+        document.getElementById('opened-flap')?.classList.add('is-open');
+        document.getElementById('rising-letter')?.classList.add('is-risen');
+      }, 80);
+    }
+
+    function refreshLetter(type) {
+      const list = type === 'date' ? state.dateIdeas : state.loveMissions;
+      const next = list[Math.floor(Math.random() * list.length)];
+      const el = document.getElementById('letter-body-text');
+      if (el) {
+        el.style.opacity = '0';
+        setTimeout(() => { el.textContent = next; el.style.opacity = '1'; }, 180);
+      }
+    }
+
+    /* ---------- 연정 매점 모달 ---------- */
+    function openStoreModal() {
+      if (!state.currentUser) {
+        showToast('매점을 이용하려면 먼저 로그인해주세요.', 'error');
+        return;
+      }
+      const userKey = state.currentUser;
+      const me = state.users[userKey];
+      const points = getUserPoints(userKey);
+      const items = state.storeItems[userKey];
+      const myOrders = state.orders.filter(o => o.buyer === userKey).slice(0, 5);
+
+      showModal(`
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="flex items-start justify-between border-b border-slateLight/40 pb-4">
+            <div>
+              <div class="text-[11px] uppercase tracking-widest text-slateLight font-bold">YeonJeong Store</div>
+              <h3 class="font-serif text-2xl font-bold text-slateDark">연정 매점 (${me.nameKo} 전용)</h3>
+            </div>
+            <button onclick="closeModal()" class="text-slateMid hover:text-slateDark text-2xl leading-none">&times;</button>
+          </div>
+
+          <div class="bg-ivorySoft rounded-xl px-4 py-3 flex items-center justify-between border border-slateLight/30">
+            <span class="text-sm text-slateMid">내 보유 상점</span>
+            <span class="text-xl font-bold text-slateDark">${points}점</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${items.map(item => `
+              <div class="border border-slateLight/50 rounded-xl p-4 flex flex-col justify-between gap-3 bg-white hover:border-slateDark transition">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-2xl">${item.icon}</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-ivorySoft text-slateDark">${item.price}점</span>
+                  </div>
+                  <div class="font-bold text-sm text-slateDark">${item.name}</div>
+                  <div class="text-xs text-slateMid mt-1">${item.desc}</div>
+                </div>
+                <button onclick="buyStoreItem('${item.id}')"
+                  class="w-full py-2 rounded-lg text-xs font-bold transition ${points >= item.price ? 'bg-slateDark text-white hover:bg-slateMid' : 'bg-slateLight/40 text-slateMid cursor-not-allowed'}">
+                  ${points >= item.price ? '교환하기' : '상점 부족'}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- 최근 매점 주문 영수증 -->
+          <div class="bg-ivorySoft rounded-xl p-4 border border-dashed border-slateLight">
+            <div class="text-xs font-bold text-slateDark mb-2">🧾 최근 매점 주문 영수증</div>
+            ${myOrders.length === 0 ? `<div class="text-xs text-slateMid">아직 주문 내역이 없습니다.</div>` : `
+              <div class="space-y-1.5 text-xs">
+                ${myOrders.map(o => `
+                  <div class="flex justify-between text-slateDark">
+                    <span>${o.itemName}</span>
+                    <span class="text-slateMid">-${o.price}점 · ${o.date}</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `);
+    }
+
+    function buyStoreItem(itemId) {
+      const userKey = state.currentUser;
+      const item = state.storeItems[userKey].find(i => i.id === itemId);
+      const points = getUserPoints(userKey);
+      if (!item || points < item.price) {
+        showToast('보유 상점이 부족합니다.', 'error');
+        return;
+      }
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+      state.users[userKey].pointHistory.unshift({
+        id: Date.now(),
+        date: dateStr.split(' ')[0],
+        type: '매점사용',
+        reason: `${item.name} 교환`,
+        delta: -item.price
+      });
+      state.orders.unshift({ id: Date.now(), buyer: userKey, itemName: item.name, price: item.price, date: dateStr });
+      saveState();
+      showToast(`'${item.name}' 교환 완료! 영수증이 발급되었습니다.`, 'success');
+      openStoreModal();
+      if (currentPage === 'home') navigate('home');
+    }
+
+    /* ---------- 2) 공지사항 & 가정통신문 (게시판 2종) ---------- */
+    let boardSearchQuery = '';
+    function renderBoard(type) {
+      const isNotice = type === 'notices';
+      const title = isNotice ? '📢 공지사항' : '✉️ 가정통신문';
+      const desc = isNotice ? '연정고등학교의 주요 소식 및 안내 사항입니다.' : '두 학생의 행복한 학교 생활을 위한 공식 가정통신문입니다.';
+      const list = state[type].filter(item => item.title.toLowerCase().includes(boardSearchQuery.toLowerCase()));
+
+      return `
+        <div class="bg-white rounded-2xl shadow-lg border border-slateLight/30 p-6 sm:p-8 fade-in space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slateLight/40 pb-4">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-slateDark">${title}</h2>
+              <p class="text-xs text-slateMid mt-1">${desc}</p>
+            </div>
+            <input type="text" placeholder="제목 검색..." value="${boardSearchQuery}"
+              oninput="boardSearchQuery = this.value; navigate('${type}')"
+              class="w-full sm:w-64 text-sm border border-slateLight/60 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-slateMid" />
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-ivorySoft text-slateMid text-xs uppercase border-y border-slateLight/50">
+                <tr>
+                  <th class="py-3 px-4 w-20 text-center">번호</th>
+                  <th class="py-3 px-4">제목</th>
+                  <th class="py-3 px-4 w-28 hidden sm:table-cell">작성부서</th>
+                  <th class="py-3 px-4 w-28 text-right">작성일</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slateLight/30">
+                ${list.length === 0 ? `<tr><td colspan="4" class="py-10 text-center text-slateMid">검색 결과가 없습니다.</td></tr>` :
+                  list.map(item => `
+                    <tr onclick="openBoardModal('${type}', ${item.id})" class="hover:bg-ivorySoft/80 cursor-pointer transition">
+                      <td class="py-3.5 px-4 text-center text-slateMid font-medium">${item.id}</td>
+                      <td class="py-3.5 px-4 font-semibold text-slateDark">${item.title}</td>
+                      <td class="py-3.5 px-4 text-slateMid hidden sm:table-cell">${item.dept}</td>
+                      <td class="py-3.5 px-4 text-right text-slateMid text-xs">${item.date}</td>
+                    </tr>
+                  `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function openBoardModal(type, id) {
+      const isNotice = type === 'notices';
+      const item = state[type].find(x => x.id === id);
+      if (!item) return;
+
+      if (isNotice) {
+        showModal(`
+          <div class="p-6 sm:p-8 space-y-5">
+            <div class="flex justify-between items-start gap-4 border-b border-slateLight/40 pb-4">
+              <div>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-ivorySoft text-slateMid">공지 No.${item.id}</span>
+                <h3 class="font-serif text-xl font-bold text-slateDark mt-2">${item.title}</h3>
+                <div class="text-xs text-slateMid mt-1">작성부서: ${item.dept} | 작성일: ${item.date}</div>
+              </div>
+              <button onclick="closeModal()" class="text-slateMid hover:text-slateDark text-2xl leading-none">&times;</button>
+            </div>
+            <div class="text-sm text-slateDark leading-relaxed whitespace-pre-line min-h-[120px]">${item.content}</div>
+            <div class="pt-4 border-t border-slateLight/30 flex justify-end">
+              <button onclick="closeModal()" class="px-5 py-2 bg-slateDark text-white text-xs font-bold rounded-lg hover:bg-slateMid transition">목록으로 복귀</button>
+            </div>
+          </div>
+        `);
+      } else {
+        // 가정통신문 공문서 양식 + 빨간 직인 도장
+        showModal(`
+          <div class="p-6 sm:p-10 bg-[#FFFEFC] space-y-6">
+            <div class="flex justify-between items-center border-b-2 border-slateDark pb-3">
+              <span class="text-xs text-slateMid">발행번호: 제2026-0${item.id}호</span>
+              <button onclick="closeModal()" class="text-slateMid hover:text-slateDark text-2xl leading-none">&times;</button>
+            </div>
+            <div class="text-center py-2">
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-[0.55em] text-slateDark ml-3">가정통신문</h2>
+              <div class="text-xs text-slateMid mt-2 tracking-widest">YEONJEONG HIGHSCHOOL NEWSLETTER</div>
+            </div>
+            <div class="bg-ivorySoft border border-slateLight/40 rounded-lg px-4 py-3 text-sm font-bold text-slateDark">
+              제목: ${item.title}
+            </div>
+            <div class="text-sm text-slateDark leading-loose whitespace-pre-line font-serif min-h-[140px]">${item.content}</div>
+            <div class="pt-6 border-t border-slateLight/40 flex flex-col items-end space-y-3">
+              <div class="text-xs text-slateMid">발행일: ${item.date}</div>
+              <div class="flex items-center gap-4">
+                <span class="font-serif text-xl font-bold tracking-widest text-slateDark">연정고등학교장</span>
+                <div class="official-seal text-xs">
+                  <span>연</span><span>정</span>
+                  <span>고</span><span>장</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex justify-center pt-2">
+              <button onclick="closeModal()" class="px-6 py-2 bg-slateDark text-white text-xs font-bold rounded-lg hover:bg-slateMid transition">닫기</button>
+            </div>
+          </div>
+        `);
+      }
+    }
+
+    /* ---------- 3) 학사일정 (일정표 · 일상 · 행사 · 건의함) ---------- */
+    let dailySearch = '';
+    let isBgmPlaying = false;
+
+    function renderSchedule() {
+      const sub = state.scheduleTab;
+      const tabs = [
+        { id: 'calendar', label: '① 일정표' },
+        { id: 'daily', label: '② 일상' },
+        { id: 'events', label: '③ 행사' },
+        { id: 'suggestions', label: '④ 건의함' }
+      ];
+
+      let body = '';
+      if (sub === 'calendar') {
+        const { togetherDays, d100Label } = getDDayStats();
+        body = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-ivorySoft rounded-xl p-4 border border-slateLight/40">
+                <div class="text-xs text-slateMid">개교 / 시작일</div>
+                <div class="font-serif text-xl font-bold text-slateDark mt-1">2026.09.28</div>
+                <div class="text-xs text-slateMid mt-1">함께한 지 D+${togetherDays}일째</div>
+              </div>
+              <div class="bg-ivorySoft rounded-xl p-4 border border-slateLight/40">
+                <div class="text-xs text-slateMid">다가오는 100일</div>
+                <div class="font-serif text-xl font-bold text-slateDark mt-1">2027.01.05</div>
+                <div class="text-xs font-bold text-stampRed mt-1">${d100Label}</div>
+              </div>
+              <div class="bg-ivorySoft rounded-xl p-4 border border-slateLight/40">
+                <div class="text-xs text-slateMid">200일 기념일</div>
+                <div class="font-serif text-xl font-bold text-slateDark mt-1">2027.04.15</div>
+                <div class="text-xs text-slateMid mt-1">봄꽃 피는 계절</div>
+              </div>
+            </div>
+            <div class="border-2 border-dashed border-slateLight/60 rounded-2xl p-8 text-center bg-ivorySoft/50 space-y-2">
+              <div class="text-2xl">📅</div>
+              <div class="font-serif font-bold text-slateDark">공유 구글 캘린더 임베드 영역</div>
+              <p class="text-xs text-slateMid">여기에 두 사람의 공유 Google Calendar iframe 코드를 삽입해 실시간 일정을 연동할 수 있습니다.</p>
+            </div>
+          </div>
+        `;
+      } else if (sub === 'daily') {
+        const filtered = state.dailyPosts.filter(p =>
+          p.month.includes(dailySearch) ||
+          p.caption.includes(dailySearch) ||
+          p.tags.some(t => t.includes(dailySearch))
+        );
+        body = `
+          <div class="space-y-5">
+            <!-- 상단 컨트롤 바 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-ivorySoft p-3.5 rounded-xl border border-slateLight/40">
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="showToast('구글 설문지 사진 업로드 폼으로 연결됩니다.', 'info')" class="px-3 py-1.5 bg-slateDark text-white text-xs font-bold rounded-lg hover:bg-slateMid transition">+ 사진 업로드</button>
+                <button onclick="openRandomMemory()" class="px-3 py-1.5 bg-white border border-slateLight text-slateDark text-xs font-bold rounded-lg hover:bg-slateLight/20 transition">🎲 랜덤 추억 뽑기</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <input type="text" placeholder="월별/해시태그 검색..." value="${dailySearch}"
+                  oninput="dailySearch = this.value; navigate('schedule')"
+                  class="text-xs border border-slateLight/60 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-slateMid" />
+                <button onclick="toggleBgm()" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-slateLight bg-white text-slateDark flex items-center gap-1.5">
+                  <span>${isBgmPlaying ? '⏸' : '▶'}</span>
+                  <span>${isBgmPlaying ? 'Playing: Square' : 'BGM 재생'}</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3열 피드 그리드 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${filtered.map(post => `
+                <div onclick="openDailyModal(${post.id})" class="group relative rounded-xl overflow-hidden border border-slateLight/40 bg-white shadow-sm cursor-pointer">
+                  <div class="aspect-square w-full relative overflow-hidden ${post.spoiler ? 'spoiler-blur' : ''}"
+                    style="background: ${post.imageType==='cake' ? 'linear-gradient(135deg,#2E4053,#5D4B3B)' : (post.imageType==='stars' ? 'linear-gradient(160deg,#1B2230,#3E4756)' : 'linear-gradient(135deg,#6B7688,#A4B0C0)')};">
+                    <div class="w-full h-full flex items-center justify-center">
+                      ${post.imageType==='cake'
+                        ? '<img src="1000000617.jpg" alt="일상 사진" class="w-full h-full object-cover" />'
+                        : (post.imageType==='stars'
+                          ? '<img src="1000000618.jpg" alt="밤하늘 사진" class="w-full h-full object-cover" />'
+                          : IMG_BUTTERFLY('w-24 h-24'))}
+                    </div>
+                    <!-- 빈티지 필름 날짜 스탬프 -->
+                    <span class="film-stamp absolute bottom-2 right-2.5 text-xs">${post.date}</span>
+                    ${post.bestCut ? `<span class="absolute top-2 left-2 px-2 py-0.5 bg-slateDark/85 text-amber-200 text-[10px] font-bold rounded-full">★ BEST CUT</span>` : ''}
+                    ${post.spoiler ? `<span class="absolute top-2 right-2 px-2 py-0.5 bg-black/70 text-white text-[10px] rounded-full">스포일러</span>` : ''}
+                  </div>
+                  <div class="p-3 space-y-1">
+                    <div class="flex justify-between items-center text-xs text-slateMid">
+                      <span>${post.author} · ${post.location}</span>
+                      <span>❤️ ${post.likes}</span>
+                    </div>
+                    <p class="text-xs text-slateDark line-clamp-1">${post.caption}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (sub === 'events') {
+        body = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="border border-slateLight/50 rounded-2xl p-6 bg-ivorySoft space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold text-slateDark">The 28th X-mas Miracle</h3>
+                <span class="px-2.5 py-0.5 bg-emerald-600 text-white text-[10px] font-bold rounded-full">진행 중</span>
+              </div>
+              <div class="aspect-video rounded-xl bg-slateDark text-white flex flex-col items-center justify-center p-4 text-center space-y-2">
+                <div class="text-4xl">🎁</div>
+                <div class="font-serif font-bold">MyAdvent 캘린더 임베드 영역</div>
+                <div class="text-xs text-slateLight">매일 하나씩 열어보는 크리스마스 선물</div>
+              </div>
+            </div>
+
+            <div class="border border-slateLight/50 rounded-2xl p-6 bg-gradient-to-br from-slateDark to-slateMid text-white flex flex-col justify-between space-y-4">
+              <div class="space-y-1">
+                <div class="text-[11px] uppercase tracking-[0.25em] text-amber-200 font-bold">Coming Soon</div>
+                <h3 class="font-serif text-2xl font-bold">2027년 100일 기념제</h3>
+                <p class="text-xs text-white/80">2027년 1월 5일 · 연정고등학교 대강당(우리만의 장소)</p>
+              </div>
+              <div class="bg-white/10 rounded-xl p-4 text-xs leading-relaxed">
+                • 1부: 100일간의 기록 사진전 &amp; 베스트 컷 시상<br/>
+                • 2부: 서로에게 쓰는 손편지 낭독 및 교환식<br/>
+                • 3부: 특별 케이크 커팅 &amp; 소원 쿠폰 증정
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="border-2 border-dashed border-slateLight/60 rounded-2xl p-10 text-center bg-ivorySoft space-y-3">
+            <div class="text-3xl">📮</div>
+            <h3 class="font-serif text-xl font-bold text-slateDark">연정고등학교 건의함</h3>
+            <p class="text-xs text-slateMid max-w-md mx-auto">가고 싶은 데이트 장소, 먹고 싶은 메뉴, 서운했던 점이나 바라는 점을 자유롭게 접수하는 구글 설문지 임베드 영역입니다.</p>
+            <button onclick="showToast('건의함 구글 설문지가 열립니다.', 'info')" class="px-5 py-2.5 bg-slateDark text-white text-xs font-bold rounded-full hover:bg-slateMid transition">건의 사항 작성하기</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-white rounded-2xl shadow-lg border border-slateLight/30 p-6 sm:p-8 fade-in space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slateLight/40 pb-4">
+            <h2 class="font-serif text-2xl font-bold text-slateDark">📅 학사일정</h2>
+            <div class="flex flex-wrap gap-1.5">
+              ${tabs.map(t => `
+                <button onclick="state.scheduleTab='${t.id}'; navigate('schedule')"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-bold transition ${sub===t.id ? 'bg-slateDark text-white' : 'bg-ivorySoft text-slateMid hover:bg-slateLight/30'}">
+                  ${t.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          ${body}
+        </div>
+      `;
+    }
+
+    function toggleBgm() {
+      isBgmPlaying = !isBgmPlaying;
+      navigate('schedule');
+    }
+
+    function openRandomMemory() {
+      const post = state.dailyPosts[Math.floor(Math.random() * state.dailyPosts.length)];
+      openDailyModal(post.id);
+    }
+
+    function openDailyModal(postId) {
+      const post = state.dailyPosts.find(p => p.id === postId);
+      if (!post) return;
+      showModal(`
+        <div class="p-6 space-y-4">
+          <div class="aspect-video rounded-xl flex items-center justify-center relative overflow-hidden"
+            style="background: ${post.imageType==='cake' ? 'linear-gradient(135deg,#2E4053,#5D4B3B)' : (post.imageType==='stars' ? 'linear-gradient(160deg,#1B2230,#3E4756)' : 'linear-gradient(135deg,#6B7688,#A4B0C0)')};">
+            ${post.imageType==='cake'
+              ? '<img src="1000000617.jpg" alt="일상 상세" class="w-full h-full object-cover" />'
+              : (post.imageType==='stars'
+                ? '<img src="1000000618.jpg" alt="밤하늘 상세" class="w-full h-full object-cover" />'
+                : IMG_BUTTERFLY('w-28 h-28'))}
+            <span class="film-stamp absolute bottom-3 right-4 text-sm">${post.date}</span>
+          </div>
+          <p class="text-sm text-slateDark">${post.caption}</p>
+          <div class="flex flex-wrap gap-1.5">${post.tags.map(t => `<span class="text-xs text-slateMid bg-ivorySoft px-2 py-0.5 rounded">${t}</span>`).join('')}</div>
+          <div class="flex items-center gap-3 pt-2">
+            <button onclick="toggleLike(${post.id})" class="px-4 py-1.5 rounded-full text-xs font-bold border ${post.likedByMe ? 'bg-stampRed text-white border-stampRed' : 'bg-white text-slateDark border-slateLight'}">
+              ❤️ 좋아요 ${post.likes}
+            </button>
+          </div>
+          <div class="bg-ivorySoft rounded-xl p-4 space-y-2">
+            <div class="text-xs font-bold text-slateDark">댓글 (${post.comments.length})</div>
+            <div class="space-y-1.5 text-xs">
+              ${post.comments.map(c => `<div><strong>${c.author}:</strong> ${c.text}</div>`).join('')}
+            </div>
+            <form onsubmit="addDailyComment(event, ${post.id})" class="flex gap-2 pt-2">
+              <input id="comment-input-${post.id}" type="text" required placeholder="댓글을 입력하세요..."
+                class="flex-1 text-xs border border-slateLight/60 rounded-lg px-3 py-1.5 bg-white" />
+              <button type="submit" class="px-3 py-1.5 bg-slateDark text-white text-xs rounded-lg">등록</button>
+            </form>
+          </div>
+        </div>
+      `);
+    }
+
+    function toggleLike(postId) {
+      const post = state.dailyPosts.find(p => p.id === postId);
+      if (!post) return;
+      post.likedByMe = !post.likedByMe;
+      post.likes += post.likedByMe ? 1 : -1;
+      saveState();
+      openDailyModal(postId);
+      if (currentPage === 'schedule') navigate('schedule');
+    }
+
+    function addDailyComment(e, postId) {
+      e.preventDefault();
+      const post = state.dailyPosts.find(p => p.id === postId);
+      const val = document.getElementById(`comment-input-${postId}`).value.trim();
+      if (!val || !post) return;
+      const author = state.currentUser ? state.users[state.currentUser].nameKo : '방문자';
+      post.comments.push({ author, text: val });
+      saveState();
+      openDailyModal(postId);
+    }
+
+    /* ---------- 4) 마이페이지 (프로필 · 성적표 · 상벌점 · 쿠폰함) ---------- */
+    function renderMypage() {
+      const targetKey = state.selectedMypageUser;
+      const u = state.users[targetKey];
+      const tab = state.mypageTab;
+      const editable = canEditTarget(targetKey);
+      const totalPts = getUserPoints(targetKey);
+
+      let content = '';
+      if (tab === 'profile') {
+        content = `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <!-- 좌측 학생증 카드 -->
+            <div class="md:col-span-5 flex flex-col items-center">
+              <div class="polaroid w-full max-w-xs relative">
+                <div class="absolute -top-5 -right-4">${IMG_BUTTERFLY('w-12 h-12')}</div>
+                <div class="aspect-square rounded-sm flex items-center justify-center text-6xl"
+                  style="background: linear-gradient(135deg, #3E4756, #6B7688);">
+                  ${targetKey === 'sangeun' ? '🦋' : '✨'}
+                </div>
+                <div class="mt-4 text-center space-y-1">
+                  <div class="font-serif text-xl font-bold text-slateDark">${u.nameKo}</div>
+                  <div class="text-xs tracking-widest text-slateMid uppercase">${u.nameEn}</div>
+                  <div class="text-[11px] text-slateMid pt-1">학번: <strong>${u.studentId}</strong> · 생일: ${u.birth}</div>
+                  <div class="flex flex-wrap justify-center gap-1 pt-2">
+                    ${u.hashtags.map(h => `<span class="text-[10px] px-2 py-0.5 rounded-full bg-ivorySoft text-slateDark">${h}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 우측 상세 프로필 정보 -->
+            <div class="md:col-span-7 space-y-5">
+              <!-- 피복·신발 사이즈표 -->
+              <div class="bg-ivorySoft rounded-xl p-5 border border-slateLight/40">
+                <h3 class="font-serif font-bold text-slateDark mb-3">📏 피복 · 신발 사이즈표 (선물 참고용)</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs">
+                  <div class="bg-white rounded-lg p-2.5 border border-slateLight/30"><div class="text-slateMid">키</div><div class="font-bold text-slateDark mt-0.5">${u.sizes.height}</div></div>
+                  <div class="bg-white rounded-lg p-2.5 border border-slateLight/30"><div class="text-slateMid">상의</div><div class="font-bold text-slateDark mt-0.5">${u.sizes.top}</div></div>
+                  <div class="bg-white rounded-lg p-2.5 border border-slateLight/30"><div class="text-slateMid">하의</div><div class="font-bold text-slateDark mt-0.5">${u.sizes.bottom}</div></div>
+                  <div class="bg-white rounded-lg p-2.5 border border-slateLight/30"><div class="text-slateMid">신발</div><div class="font-bold text-slateDark mt-0.5">${u.sizes.shoes}</div></div>
+                </div>
+              </div>
+
+              <!-- 인생 영화 & 노래 아카이브 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl p-4 border border-slateLight/40">
+                  <h4 class="font-bold text-xs text-slateMid mb-2">🎬 인생 영화 아카이브</h4>
+                  <ul class="text-xs text-slateDark space-y-1.5 list-disc list-inside">${u.movies.map(m => `<li>${m}</li>`).join('')}</ul>
+                </div>
+                <div class="bg-white rounded-xl p-4 border border-slateLight/40">
+                  <h4 class="font-bold text-xs text-slateMid mb-2">🎵 인생 노래 아카이브</h4>
+                  <ul class="text-xs text-slateDark space-y-1.5 list-disc list-inside">${u.songs.map(s => `<li>${s}</li>`).join('')}</ul>
+                </div>
+              </div>
+
+              <!-- 다이어리 미니 Q&A -->
+              <div class="bg-ivorySoft rounded-xl p-5 border border-slateLight/40 space-y-3">
+                <h3 class="font-serif font-bold text-slateDark">💌 다이어리 미니 Q&amp;A</h3>
+                ${u.qna.map(item => `
+                  <div class="text-xs space-y-0.5">
+                    <div class="font-bold text-slateDark">Q. ${item.q}</div>
+                    <div class="text-slateMid pl-3">A. ${item.a}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'grades') {
+        content = `
+          <div class="space-y-6">
+            <div class="border border-slateDark/30 rounded-xl overflow-hidden">
+              <div class="bg-slateDark text-white px-5 py-3 flex justify-between items-center text-sm font-serif font-bold">
+                <span>연인 생활 통지표 (NEIS 스타일)</span>
+                <span class="text-xs font-sans font-normal text-slateLight">${u.nameKo} 학생</span>
+              </div>
+              <table class="w-full text-sm text-left">
+                <thead class="bg-ivorySoft text-slateMid text-xs border-b border-slateLight/40">
+                  <tr>
+                    <th class="py-3 px-4 w-40">과목명</th>
+                    <th class="py-3 px-4 w-24 text-center">성취도</th>
+                    <th class="py-3 px-4">세부능력 및 특기사항</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slateLight/30">
+                  ${u.grades.map(g => `
+                    <tr>
+                      <td class="py-3.5 px-4 font-bold text-slateDark">${g.subject}</td>
+                      <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full bg-slateDark text-white text-xs font-bold">${g.grade}</span></td>
+                      <td class="py-3.5 px-4 text-xs text-slateDark leading-relaxed">${g.note}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+              <div class="bg-ivorySoft p-5 border-t border-slateLight/40">
+                <div class="text-xs font-bold text-slateMid mb-1">담임선생님(상대방) 종합 의견</div>
+                <p class="text-sm font-serif text-slateDark leading-relaxed">${u.teacherComment}</p>
+              </div>
+            </div>
+
+            ${editable ? `
+              <form onsubmit="updateTeacherComment(event, '${targetKey}')" class="bg-ivorySoft rounded-xl p-5 border border-slateMid/30 space-y-3">
+                <div class="text-xs font-bold text-slateDark">✏️ [상대방 권한] 종합 의견 수정</div>
+                <textarea id="edit-comment-input" rows="2" class="w-full text-xs border border-slateLight rounded-lg p-3 bg-white">${u.teacherComment}</textarea>
+                <button type="submit" class="px-4 py-2 bg-slateDark text-white text-xs font-bold rounded-lg hover:bg-slateMid transition">종합 의견 저장</button>
+              </form>
+            ` : `<div class="text-xs text-slateMid text-center bg-ivorySoft rounded-lg py-2.5">※ 성적표 수정은 상대방 계정으로 로그인했을 때만 가능합니다.</div>`}
+          </div>
+        `;
+      } else if (tab === 'points') {
+        const pct = Math.max(0, Math.min(100, (totalPts / 150) * 100));
+        content = `
+          <div class="space-y-6">
+            <div class="bg-ivorySoft rounded-xl p-5 border border-slateLight/40 space-y-3">
+              <div class="flex justify-between items-end">
+                <div>
+                  <div class="text-xs text-slateMid">현재 누적 상점</div>
+                  <div class="font-serif text-3xl font-bold text-slateDark">${totalPts}점</div>
+                </div>
+                <div class="text-xs text-slateMid">다음 포상 목표: <strong>150점</strong> (${Math.round(pct)}%)</div>
+              </div>
+              <div class="w-full h-3.5 bg-white rounded-full overflow-hidden border border-slateLight/40">
+                <div class="h-full bg-slateDark transition-all duration-500 rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>
+
+            ${editable ? `
+              <form onsubmit="addPointRecord(event, '${targetKey}')" class="bg-ivorySoft rounded-xl p-5 border border-slateMid/30 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-bold text-slateMid mb-1">구분</label>
+                  <select id="pt-type" class="w-full text-xs border border-slateLight rounded-lg px-2 py-2 bg-white">
+                    <option value="상점">상점 (+)</option>
+                    <option value="벌점">벌점 (-)</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-bold text-slateMid mb-1">점수</label>
+                  <input id="pt-score" type="number" min="1" max="100" value="10" required class="w-full text-xs border border-slateLight rounded-lg px-2 py-2 bg-white" />
+                </div>
+                <div class="sm:col-span-6">
+                  <label class="block text-[10px] font-bold text-slateMid mb-1">사유</label>
+                  <input id="pt-reason" type="text" required placeholder="상/벌점 부여 사유 입력" class="w-full text-xs border border-slateLight rounded-lg px-3 py-2 bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <button type="submit" class="w-full py-2 bg-slateDark text-white text-xs font-bold rounded-lg hover:bg-slateMid transition">부여</button>
+                </div>
+              </form>
+            ` : `<div class="text-xs text-slateMid text-center bg-ivorySoft rounded-lg py-2.5">※ 상벌점 부여는 상대방 계정으로 로그인했을 때만 가능합니다.</div>`}
+
+            <div class="divide-y divide-slateLight/30 border border-slateLight/40 rounded-xl overflow-hidden">
+              ${u.pointHistory.map(row => `
+                <div class="px-4 py-3 flex items-center justify-between text-xs bg-white">
+                  <div class="flex items-center gap-3">
+                    <span class="px-2 py-0.5 rounded font-bold ${row.delta > 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-stampRed'}">${row.type}</span>
+                    <div>
+                      <div class="font-medium text-slateDark">${row.reason}</div>
+                      <div class="text-[10px] text-slateMid">${row.date}</div>
+                    </div>
+                  </div>
+                  <div class="font-bold text-sm ${row.delta > 0 ? 'text-emerald-700' : 'text-stampRed'}">${row.delta > 0 ? '+' : ''}${row.delta}점</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        content = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${u.coupons.map(c => `
+                <div class="relative border border-slateLight/50 rounded-2xl p-5 bg-white shadow-sm flex flex-col justify-between gap-4 overflow-hidden">
+                  ${c.used ? `<div class="absolute inset-0 bg-white/45 flex items-center justify-center pointer-events-none z-10"><span class="used-stamp text-sm">사용 완료</span></div>` : ''}
+                  <div>
+                    <div class="flex justify-between items-center text-[11px] text-slateMid mb-2">
+                      <span>YEONJEONG COUPON</span>
+                      <span>유효기간: ${c.exp}</span>
+                    </div>
+                    <h4 class="font-serif text-lg font-bold text-slateDark">${c.title}</h4>
+                    <p class="text-xs text-slateMid mt-1">${c.desc}</p>
+                  </div>
+                  ${editable ? `
+                    <button onclick="toggleCouponUsed('${targetKey}', ${c.id})"
+                      class="relative z-20 w-full py-2 rounded-lg text-xs font-bold transition ${c.used ? 'bg-ivorySoft text-slateDark border border-slateLight' : 'bg-stampRed text-white hover:opacity-90'}">
+                      ${c.used ? '사용 완료 취소' : '사용 완료 도장 찍기'}
+                    </button>
+                  ` : ''}
+                </div>
+              `).join('')}
+            </div>
+
+            ${editable ? `
+              <form onsubmit="issueCoupon(event, '${targetKey}')" class="bg-ivorySoft rounded-xl p-5 border border-slateMid/30 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                <div class="sm:col-span-4">
+                  <label class="block text-[10px] font-bold text-slateMid mb-1">쿠폰명</label>
+                  <input id="cp-title" type="text" required placeholder="예: 10분 안마권" class="w-full text-xs border border-slateLight rounded-lg px-3 py-2 bg-white" />
+                </div>
+                <div class="sm:col-span-4">
+                  <label class="block text-[10px] font-bold text-slateMid mb-1">설명</label>
+                  <input id="cp-desc" type="text" required placeholder="언제든 사용 가능!" class="w-full text-xs border border-slateLight rounded-lg px-3 py-2 bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-bold text-slateMid mb-1">유효기간</label>
+                  <input id="cp-exp" type="text" value="2027.12.31" required class="w-full text-xs border border-slateLight rounded-lg px-2 py-2 bg-white" />
+                </div>
+                <div class="sm:col-span-2">
+                  <button type="submit" class="w-full py-2 bg-slateDark text-white text-xs font-bold rounded-lg hover:bg-slateMid transition">발급</button>
+                </div>
+              </form>
+            ` : `<div class="text-xs text-slateMid text-center bg-ivorySoft rounded-lg py-2.5">※ 새 쿠폰 발급 및 사용 도장은 상대방 계정으로 로그인했을 때만 가능합니다.</div>`}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bg-white rounded-2xl shadow-lg border border-slateLight/30 p-6 sm:p-8 fade-in space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slateLight/40 pb-4">
+            <div class="flex items-center gap-2">
+              <button onclick="state.selectedMypageUser='sangeun'; navigate('mypage')"
+                class="px-4 py-1.5 rounded-full text-xs font-bold transition ${targetKey==='sangeun' ? 'bg-slateDark text-white' : 'bg-ivorySoft text-slateMid'}">
+                윤상은 (Sangeun)
+              </button>
+              <button onclick="state.selectedMypageUser='yeongjoon'; navigate('mypage')"
+                class="px-4 py-1.5 rounded-full text-xs font-bold transition ${targetKey==='yeongjoon' ? 'bg-slateDark text-white' : 'bg-ivorySoft text-slateMid'}">
+                이영준 (Yeongjoon)
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${['profile','grades','points','coupons'].map((t, i) => `
+                <button onclick="state.mypageTab='${t}'; navigate('mypage')"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${tab===t ? 'bg-slateMid text-white' : 'bg-ivorySoft text-slateMid hover:bg-slateLight/30'}">
+                  ${['프로필','성적표','상벌점','쿠폰함'][i]}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          ${content}
+        </div>
+      `;
+    }
+
+    function updateTeacherComment(e, targetKey) {
+      e.preventDefault();
+      state.users[targetKey].teacherComment = document.getElementById('edit-comment-input').value.trim();
+      saveState();
+      showToast('종합 의견이 저장되었습니다.', 'success');
+      navigate('mypage');
+    }
+
+    function addPointRecord(e, targetKey) {
+      e.preventDefault();
+      const type = document.getElementById('pt-type').value;
+      const score = parseInt(document.getElementById('pt-score').value, 10) || 0;
+      const reason = document.getElementById('pt-reason').value.trim();
+      const now = new Date();
+      const date = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+      state.users[targetKey].pointHistory.unshift({
+        id: Date.now(), date, type, reason, delta: type === '상점' ? Math.abs(score) : -Math.abs(score)
+      });
+      saveState();
+      showToast(`${state.users[targetKey].nameKo} 학생에게 ${type} 부여 완료!`, 'success');
+      navigate('mypage');
+    }
+
+    function toggleCouponUsed(targetKey, id) {
+      const c = state.users[targetKey].coupons.find(x => x.id === id);
+      if (!c) return;
+      c.used = !c.used;
+      saveState();
+      showToast(c.used ? '사용 완료 도장이 찍혔습니다.' : '사용 완료가 취소되었습니다.', 'info');
+      navigate('mypage');
+    }
+
+    function issueCoupon(e, targetKey) {
+      e.preventDefault();
+      state.users[targetKey].coupons.unshift({
+        id: Date.now(),
+        title: document.getElementById('cp-title').value.trim(),
+        desc: document.getElementById('cp-desc').value.trim(),
+        exp: document.getElementById('cp-exp').value.trim(),
+        used: false
+      });
+      saveState();
+      showToast('새 쿠폰이 발급되었습니다!', 'success');
+      navigate('mypage');
+    }
+
+    /* =====================================================================
+       5. 모달 & 모바일 메뉴 헬퍼
+       ===================================================================== */
+    function showModal(html) {
+      document.getElementById('modal-content').innerHTML = html;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modal-overlay') closeModal();
+    }
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // 초기 실행
+    navigate('home');
+  </script>
+</body>
+</html>
